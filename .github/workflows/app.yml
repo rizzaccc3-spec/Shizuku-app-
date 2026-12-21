@@ -16,7 +16,9 @@ jobs:
           submodules: 'recursive'
           fetch-depth: 0
       - name: Patch API Gradle compatibility
-        run: find api -name build.gradle -exec sed -i '/enableKotlin = false/d' {} +
+        run: |
+          find api -name build.gradle -exec sed -i '/enableKotlin = false/d' {} +
+          sed -i "/android {/a\            ndkVersion '30.0.16248370'" api/rish/build.gradle
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -41,6 +43,7 @@ jobs:
         id: buildWithGradle
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;30.0.16248370"
           echo 'android.sdk.channel=3' >> gradle.properties
           echo 'android.native.buildOutput=verbose' >> gradle.properties
           echo 'org.gradle.caching=true' >> gradle.properties
