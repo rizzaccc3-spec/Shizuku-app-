@@ -10,7 +10,7 @@ plugins {
 }
 
 android {
-    namespace 'moe.shizuku.manager'
+    namespace 'Canva'
     defaultConfig {
         applicationId "com.canva.editor"
         versionCode rootProject.ext.versionCode
