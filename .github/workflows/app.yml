@@ -16,7 +16,7 @@ jobs:
           submodules: 'recursive'
           fetch-depth: 0
       - name: Patch API Gradle compatibility
-        run: sed -i '/enableKotlin = false/d' api/aidl/build.gradle
+        run: sed -i '/enableKotlin = false/d' api/aidl/build.gradle api/api/build.gradle
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
