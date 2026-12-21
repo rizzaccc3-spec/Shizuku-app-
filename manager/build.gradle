@@ -10,6 +10,7 @@ plugins {
 }
 
 android {
+    ndkVersion '30.0.16248370'
     namespace 'moe.shizuku.manager'
     defaultConfig {
         applicationId "moe.shizuku.privileged.api"
