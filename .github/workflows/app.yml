@@ -39,6 +39,14 @@ jobs:
           build-scan-publish: true
           build-scan-terms-of-use-url: "https://gradle.com/terms-of-service"
           build-scan-terms-of-use-agree: "yes"
+      - name: Update Ninja
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build
+          ninja --version
+          sudo cp "$(command -v ninja)" "$ANDROID_HOME/cmake/3.31.5/bin/ninja"
+          "$ANDROID_HOME/cmake/3.31.5/bin/ninja" --version
+
       - name: Build with Gradle
         id: buildWithGradle
         run: |
